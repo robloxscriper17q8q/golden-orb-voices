@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Golden Orb voices</title>
+<style>body{font:16px system-ui,sans-serif;background:#1c1018;color:#f6ecdf;max-width:720px;margin:auto;padding:24px 16px}button{font:700 20px system-ui;padding:14px 24px;border:0;border-radius:10px;background:#ffd642;color:#210;cursor:pointer}button:disabled{opacity:.5}li{margin:8px 0}.ok{color:#8fe08f}.bad{color:#ff9a8a}small{color:#c8b4a8}textarea{width:100%;height:140px}#msg{font-weight:700;margin:16px 0}</style>
+<h1>Golden Orb: Japanese voices</h1>
+<p>Press the button and wait. It makes every line with a different voice for each character, then saves one file, <b>golden-orb-voices.zip</b>. Attach that file in the chat.</p>
+<p><small>The Japanese lines are sent to a free voice service (api.tts.quest), which uses VOICEVOX voices. No sign-up.</small></p>
+<button id="go">Get all the voices</button> <div id="msg"></div>
+<div id="fallback" hidden><p>Some audio could not be saved. Copy everything in this box and paste it into the chat.</p><textarea id="links" readonly></textarea></div>
+<ol id="list"></ol>
+<script>
+const LINES=[{"at": 1, "who": "narr", "name": "Narrator", "spk": 52, "voice": "雀松朱司", "ja": "今夜、史上最高の一人が決まる…", "en": "Tonight, one player will be crowned the greatest..."}, {"at": 17.2, "who": "rex", "name": "Ego Machine", "spk": 11, "voice": "玄野武宏", "ja": "ペップボーイが11分も瞬きしていない。怪しい。", "en": "Pep Boy hasn't blinked in eleven minutes. Suspicious."}, {"at": 24, "who": "nico", "name": "Pep Boy", "spk": 32, "voice": "白上虎太郎", "ja": "フッ…フフ…アハハハハ！！", "en": "Heh... heheh... AHAHAHAHAHA!!"}, {"at": 29, "who": "crowd", "name": "Crowd", "spk": 33, "voice": "白上虎太郎", "ja": "光ってる！なんで光ってるんだ！？", "en": "HE'S GLOWING! WHY IS HE GLOWING?!"}, {"at": 35.4, "who": "nico", "name": "Pep Boy", "spk": 12, "voice": "白上虎太郎", "ja": "一つ勝つ必要がある？全部もらえるのに。", "en": "Why win one... when I can have them ALL?"}, {"at": 42, "who": "crowd", "name": "Crowd", "spk": 33, "voice": "白上虎太郎", "ja": "俺のトロフィー！！翼が生えた！！", "en": "MY TROPHY!! IT HAS WINGS NOW!!"}, {"at": 50.2, "who": "x", "name": "Defender", "spk": 21, "voice": "剣崎雌雄", "ja": "それはダメ！母さんがまだ見てない！！", "en": "Not that one! My mum hasn't seen it yet!!"}, {"at": 53.2, "who": "nico", "name": "Pep Boy", "spk": 34, "voice": "白上虎太郎", "ja": "このトロフィーは全部俺のものだ！俺がサッカーだ！", "en": "ALL THESE TROPHIES BELONG TO ME! I AM FOOTBALL!"}, {"at": 58.4, "who": "crowd", "name": "Crowd", "spk": 33, "voice": "白上虎太郎", "ja": "逃げろ！！あいつがスポーツそのものになった！！", "en": "RUN!! HE'S BECOME THE ENTIRE SPORT!!"}, {"at": 63, "who": "rex", "name": "Ego Machine", "spk": 40, "voice": "玄野武宏", "ja": "ペップボーイ！！何をしたんだ！？", "en": "PEP BOY!! WHAT HAVE YOU DONE?!"}, {"at": 76, "who": "narr", "name": "Narrator", "spk": 52, "voice": "雀松朱司", "ja": "ゴールドメイン会長。世界フットボール評議会。", "en": "President Goldmane. World Football Council."}, {"at": 80.4, "who": "rex", "name": "Ego Machine", "spk": 11, "voice": "玄野武宏", "ja": "会長！よかった。彼を逮捕してください！", "en": "Mr. President! Thank goodness. Arrest him!"}, {"at": 85.5, "who": "gold", "name": "President Goldmane", "spk": 13, "voice": "青山龍星", "ja": "…断る。", "en": ". . . No."}, {"at": 95, "who": "gold", "name": "President Goldmane", "spk": 13, "voice": "青山龍星", "ja": "トロフィー室の鍵を渡したのは誰だと思う？", "en": "Who do you think gave him the trophy room key?"}, {"at": 97.8, "who": "nico", "name": "Pep Boy", "spk": 12, "voice": "白上虎太郎", "ja": "山分けは半々だ！ちゃんと計算した！", "en": "We split them fifty-fifty. I did the maths!"}, {"at": 101, "who": "gold", "name": "President Goldmane", "spk": 13, "voice": "青山龍星", "ja": "エゴマシーン！お前の時代は終わりだ！！", "en": "EGO MACHINE! YOUR TIME IS OVER!!"}, {"at": 109.3, "who": "rex", "name": "Ego Machine", "spk": 40, "voice": "玄野武宏", "ja": "二対一？いいね。退屈してたところだ。", "en": "Two against one? Good. I was getting bored."}, {"at": 127, "who": "gold", "name": "President Goldmane", "spk": 13, "voice": "青山龍星", "ja": "異議あり！書類の力を見よ！", "en": "Objection! By the power of PAPERWORK!"}, {"at": 130.3, "who": "x", "name": "Defender", "spk": 21, "voice": "剣崎雌雄", "ja": "10点満点。最高の授賞式だ。", "en": "Ten out of ten. Best ceremony ever."}, {"at": 133.2, "who": "x2", "name": "Goalkeeper", "spk": 53, "voice": "麒ヶ島宗麟", "ja": "これ、会場の保険でカバーされる？", "en": "Is this covered by the venue insurance?"}, {"at": 136.3, "who": "nico", "name": "Pep Boy", "spk": 34, "voice": "白上虎太郎", "ja": "見よ！我が最終の、最終形態を！", "en": "BEHOLD! MY FINAL, FINAL FORM!"}, {"at": 141.2, "who": "gold", "name": "President Goldmane", "spk": 13, "voice": "青山龍星", "ja": "延長戦…黙示録！！", "en": "EXTRA TIME... APOCALYPSE!!"}, {"at": 148.8, "who": "x", "name": "Defender", "spk": 21, "voice": "剣崎雌雄", "ja": "あいつは…終わった。", "en": "He's... finished."}, {"at": 151.2, "who": "gold", "name": "President Goldmane", "spk": 13, "voice": "青山龍星", "ja": "寝ていろ、マシーン。", "en": "Stay down, Machine."}, {"at": 155, "who": "rex", "name": "Ego Machine", "spk": 11, "voice": "玄野武宏", "ja": "…一つ忘れてるぞ。", "en": ". . . You forgot one thing."}, {"at": 172.8, "who": "nico", "name": "Pep Boy", "spk": 34, "voice": "白上虎太郎", "ja": "再戦を要求する！！", "en": "I want a rematch!!"}, {"at": 177, "who": "rex", "name": "Ego Machine", "spk": 11, "voice": "玄野武宏", "ja": "ゴートは一人だけだ！", "en": "THERE IS ONLY ONE GOAT!"}];
+const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const items=LINES.map((l,i)=>{const li=document.createElement('li');li.innerHTML='<b></b> <span></span><br><small></small> <em></em>';li.children[0].textContent=l.name;li.children[1].textContent=l.ja;li.children[3].textContent=l.en;$('list').append(li);return li.querySelector('em');});
+const done=new Array(LINES.length),urls=new Array(LINES.length);
+async function make(l){
+ for(let tries=0;tries<8;tries++){
+  const r=await fetch('https://api.tts.quest/v3/voicevox/synthesis?speaker='+l.spk+'&text='+encodeURIComponent(l.ja));
+  const j=await r.json().catch(()=>({}));
+  if(j.success&&j.mp3DownloadUrl)return j;
+  if(j.retryAfter||r.status===429){await sleep(((j.retryAfter||5)+1)*1000);continue;}
+  throw new Error(j.errorMessage||('service answered '+r.status));
+ }
+ throw new Error('the service stayed busy');
+}
+async function grab(j){
+ for(let t=0;t<60;t++){
+  if(j.audioStatusUrl){try{const s=await (await fetch(j.audioStatusUrl)).json();if(s.isAudioError)throw new Error('audio error');if(!s.isAudioReady){await sleep(1500);continue;}}catch(e){if(e.message==='audio error')throw e;}}
+  try{const r=await fetch(j.mp3DownloadUrl);if(r.ok)return new Uint8Array(await r.arrayBuffer());}catch(e){if(t>5)throw e;}
+  await sleep(1500);
+ }
+ throw new Error('timed out');
+}
+const CRC=[...Array(256)].map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0;});
+const crc=d=>{let c=~0;for(const b of d)c=CRC[(c^b)&255]^(c>>>8);return (~c)>>>0;};
+function zip(files){const enc=new TextEncoder(),parts=[],dir=[];let off=0;
+ const rec=(size,fill)=>{const a=new Uint8Array(size),v=new DataView(a.buffer);fill(v);return a;};
+ for(const[name,data]of files){const n=enc.encode(name),c=crc(data);
+  const h=rec(30,v=>{v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint32(14,c,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,n.length,true);});
+  const d=rec(46,v=>{v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint32(16,c,true);v.setUint32(20,data.length,true);v.setUint32(24,data.length,true);v.setUint16(28,n.length,true);v.setUint32(42,off,true);});
+  parts.push(h,n,data);dir.push(d,n);off+=30+n.length+data.length;}
+ const dl=dir.reduce((s,a)=>s+a.length,0);
+ const end=rec(22,v=>{v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,dl,true);v.setUint32(16,off,true);});
+ return new Blob([...parts,...dir,end],{type:'application/zip'});}
+function save(){const files=[],index=[];LINES.forEach((l,i)=>{if(!done[i])return;const name=String(i+1).padStart(2,'0')+'.mp3';files.push([name,done[i].data]);index.push({file:name,at:l.at,who:l.who,speaker:l.spk,speakerName:done[i].speaker});});
+ files.push(['index.json',new TextEncoder().encode(JSON.stringify(index))]);
+ const a=document.createElement('a');a.href=URL.createObjectURL(zip(files));a.download='golden-orb-voices.zip';a.textContent='Save golden-orb-voices.zip';a.style.color='#ffd642';document.body.insertBefore(a,$('fallback'));a.click();}
+$('go').onclick=async()=>{const b=$('go');b.disabled=true;let failed=0;
+ for(let i=0;i<LINES.length;i++){if(done[i])continue;const e=items[i];$('msg').textContent='Making line '+(i+1)+' of '+LINES.length+'...';e.textContent='working';e.className='';
+  try{const j=await make(LINES[i]);urls[i]=j.mp3DownloadUrl;done[i]={data:await grab(j),speaker:j.speakerName};e.textContent='ready';e.className='ok';}
+  catch(err){failed++;e.textContent='failed: '+err.message;e.className='bad';}
+  await sleep(600);}
+ const n=done.filter(Boolean).length;
+ if(n)save();
+ if(failed){$('fallback').hidden=false;$('links').value=LINES.map((l,i)=>done[i]?'':(i+1)+' '+(urls[i]||'no link')+' '+items[i].textContent).filter(Boolean).join('\n');}
+ $('msg').textContent=n===LINES.length?'All '+n+' lines are ready. Attach golden-orb-voices.zip in the chat.':n+' of '+LINES.length+' lines are ready. Press the button again to retry the rest.';
+ b.disabled=false;};
+</script></html>
